@@ -1,0 +1,6 @@
+Add your five real portfolio images to this folder and name them exactly:
+portfolio-1.jpg
+portfolio-2.jpg
+portfolio-3.jpg
+portfolio-4.jpg
+portfolio-5.jpg
