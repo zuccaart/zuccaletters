@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAbfnbgMFlpgggX58G2WVHg6_R7HG5a04KF97GBa1H_C8EHrsUtsDryWzexSprBX-3jxryH9IPQn3Tbhc&components=hosted-buttons&disable-funding=venmo&currency=EUR"></script>
 
   <style>
     :root {
@@ -62,7 +63,7 @@
     }
 
     .nav {
-      min-height: 82px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,7 +72,7 @@
 
     .wordmark {
       text-decoration: none;
-      font: 600 30px/1 var(--serif);
+      font: 600 27px/1 var(--serif);
       letter-spacing: .02em;
     }
 
@@ -98,32 +99,22 @@
     /* Hero */
 
     .hero {
-      min-height: 700px;
+      min-height: 460px;
       display: flex;
       align-items: end;
       color: var(--white);
       position: relative;
-      overflow: hidden;
       background: #28221d;
     }
 
     .hero-photo {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          90deg,
-          rgba(20,17,15,.78) 0%,
-          rgba(20,17,15,.48) 48%,
-          rgba(20,17,15,.12) 100%
-        ),
-        url("images/hero-calligraphy.jpg") center center / cover no-repeat;
+      display: none;
     }
 
     .hero-inner {
       position: relative;
       z-index: 1;
-      padding: 180px 0 95px;
+      padding: 125px 0 65px;
       max-width: 650px;
     }
 
@@ -145,7 +136,7 @@
       color: rgba(255,253,248,.86);
       font: 400 20px/1.6 var(--serif);
       max-width: 460px;
-      margin: 0 0 34px;
+      margin: 0 0 30px;
     }
 
     .button {
@@ -282,10 +273,16 @@
     }
 
     .work-image {
+      width: 100%;
       aspect-ratio: 4 / 5;
       overflow: hidden;
-      background: var(--paper-deep);
+      background: var(--paper);
       border: 1px solid var(--line);
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      cursor: zoom-in;
+      transition: background .2s ease;
     }
 
     .work:nth-child(4) .work-image,
@@ -293,22 +290,66 @@
       aspect-ratio: 16 / 10;
     }
 
-    .work img {
+    .work-image img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
-      transition: transform .5s ease;
+      transition: transform .3s ease;
     }
 
-    .work:hover img {
-      transform: scale(1.035);
+    .work-image:hover {
+      background: var(--paper-deep);
+    }
+
+    .work-image:hover img {
+      transform: scale(1.025);
     }
 
     .work figcaption {
       padding: 13px 2px 0;
       color: var(--muted);
       font: 500 17px var(--serif);
+    }
+
+    /* Image viewer */
+
+    .lightbox {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 18px;
+      width: min(92vw, 1100px);
+      max-width: none;
+      max-height: 92vh;
+      overflow: auto;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(20,17,15,.88);
+    }
+
+    .lightbox img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      display: block;
+      margin: 0 0 12px auto;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 30px var(--serif);
+      cursor: pointer;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: var(--muted);
+      font: 18px var(--serif);
+      margin: 12px 0 0;
     }
 
     /* Offerings */
@@ -353,6 +394,19 @@
       line-height: 1.8;
       margin: 0;
       max-width: 390px;
+    }
+
+    /* PayPal */
+
+    .paypal-product {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      max-width: 320px;
+    }
+
+    #paypal-container-DUBPB594H9NY6 {
+      min-height: 45px;
     }
 
     /* Shop */
@@ -479,11 +533,11 @@
       }
 
       .nav {
-        min-height: 70px;
+        min-height: 66px;
       }
 
       .wordmark {
-        font-size: 26px;
+        font-size: 24px;
       }
 
       .navlinks {
@@ -497,15 +551,11 @@
       }
 
       .hero {
-        min-height: 650px;
-      }
-
-      .hero-photo {
-        background-position: 58% center;
+        min-height: 410px;
       }
 
       .hero-inner {
-        padding: 150px 0 65px;
+        padding: 115px 0 55px;
       }
 
       section {
@@ -575,11 +625,11 @@
       }
 
       .wordmark {
-        font-size: 23px;
+        font-size: 22px;
       }
 
       .hero {
-        min-height: 610px;
+        min-height: 390px;
       }
 
       .hero p {
@@ -625,12 +675,6 @@
     <!-- HERO -->
 
     <section class="hero" aria-label="Zucca Letters introduction">
-      <div
-        class="hero-photo"
-        role="img"
-        aria-label="A close view of handmade calligraphy and illuminated lettering">
-      </div>
-
       <div class="wrap">
         <div class="hero-inner">
           <div class="eyebrow">
@@ -715,58 +759,66 @@
         <div class="gallery">
 
           <figure class="work">
-            <div class="work-image">
+            <button class="work-image" type="button" aria-label="Enlarge calligraphic study">
               <img
                 src="images/portfolio-1.jpg"
                 alt="Handmade calligraphic study"
                 loading="lazy">
-            </div>
+            </button>
             <figcaption>Calligraphic study</figcaption>
           </figure>
 
           <figure class="work">
-            <div class="work-image">
+            <button class="work-image" type="button" aria-label="Enlarge illuminated lettering">
               <img
                 src="images/portfolio-2.jpg"
                 alt="Illuminated lettering and ornament"
                 loading="lazy">
-            </div>
+            </button>
             <figcaption>Illuminated lettering</figcaption>
           </figure>
 
           <figure class="work">
-            <div class="work-image">
+            <button class="work-image" type="button" aria-label="Enlarge letterform and ornament">
               <img
                 src="images/portfolio-3.jpg"
                 alt="Decorative letterform"
                 loading="lazy">
-            </div>
+            </button>
             <figcaption>Letterform and ornament</figcaption>
           </figure>
 
           <figure class="work">
-            <div class="work-image">
+            <button class="work-image" type="button" aria-label="Enlarge calligraphic composition">
               <img
                 src="images/portfolio-4.jpg"
                 alt="A larger calligraphic composition"
                 loading="lazy">
-            </div>
+            </button>
             <figcaption>Calligraphic composition</figcaption>
           </figure>
 
           <figure class="work">
-            <div class="work-image">
+            <button class="work-image" type="button" aria-label="Enlarge pen and gilding study">
               <img
                 src="images/portfolio-5.jpg"
                 alt="Pen and illumination study"
                 loading="lazy">
-            </div>
+            </button>
             <figcaption>Pen and gilding study</figcaption>
           </figure>
 
         </div>
       </div>
     </section>
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <dialog class="lightbox" id="image-lightbox">
+      <button class="lightbox-close" type="button" aria-label="Close enlarged image">×</button>
+      <img id="lightbox-image" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </dialog>
 
     <!-- OFFERINGS -->
 
@@ -779,7 +831,7 @@
 
         <div class="offer-grid">
 
-          <article class="offer">
+          <article class="offer" id="a6-postcards">
             <div class="offer-number">I.</div>
             <h3>A6 Postcards</h3>
             <p>
@@ -787,6 +839,10 @@
               Literary quotations, names, initials, and decorative
               designs, made as distinctive little works on paper.
             </p>
+
+            <div class="paypal-product">
+              <div id="paypal-container-DUBPB594H9NY6"></div>
+            </div>
           </article>
 
           <article class="offer">
@@ -837,12 +893,8 @@
           </h2>
         </div>
 
-        <a
-          class="button"
-          href="YOUR_GUMROAD_STORE_URL"
-          target="_blank"
-          rel="noopener">
-          Explore the collection
+        <a class="button" href="#a6-postcards">
+          Shop A6 Postcards
         </a>
 
       </div>
@@ -928,8 +980,13 @@
   </footer>
 
   <script>
+    // Footer year
+
     document.getElementById("year").textContent =
       new Date().getFullYear();
+
+
+    // Contact form
 
     document
       .getElementById("contact-form")
@@ -953,6 +1010,48 @@
           "mailto:zuccafamilyart@gmail.com?subject=" +
           subject + "&body=" + body;
       });
+
+
+    // Portfolio image lightbox
+
+    const lightbox = document.getElementById("image-lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    document.querySelectorAll(".work-image").forEach(button => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        const caption = button.closest(".work").querySelector("figcaption");
+
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.textContent = caption.textContent;
+
+        lightbox.showModal();
+      });
+    });
+
+    document.querySelector(".lightbox-close").addEventListener("click", () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+
+    lightbox.addEventListener("close", () => {
+      lightboxImage.src = "";
+    });
+
+
+    // PayPal A6 Postcard checkout
+
+    paypal.HostedButtons({
+      hostedButtonId: "DUBPB594H9NY6"
+    }).render("#paypal-container-DUBPB594H9NY6");
+
   </script>
 
 </body>
